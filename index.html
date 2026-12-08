@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="아파트 매수 시 취득세, 중개보수, 인지세, 등기·법무사 비용 등 취득 부대비용을 계산해보세요.">
+<title>집살때 얼마? | 아파트 취득비용 계산기</title>
+<style>
+:root{--navy:#183247;--blue:#27627a;--ink:#17212b;--muted:#687783;--line:#e4e9ed;--bg:#f4f7f8;--green:#16745a;--pale:#eaf3f3;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#142c3e,#24546a);color:#fff;padding:26px 20px 34px} .wrap{max-width:1080px;margin:auto} .brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.7px}.brand span{color:#f5c66c}.brand small{font-size:11px;font-weight:500;letter-spacing:0;color:#c7d6dd}header p{margin:12px 0 0;color:#dce8ed;font-size:14px}.hero{padding-top:28px}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.2;letter-spacing:-1.5px;margin:0 0 10px}.hero p{font-size:15px;max-width:620px}
+main{max-width:1080px;margin:-16px auto 50px;padding:0 16px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 28px #17212b0a}.panel h2{font-size:18px;margin:0 0 18px;letter-spacing:-.5px}.section{padding:0 0 19px;margin:0 0 19px;border-bottom:1px solid var(--line)}.section:last-child{border:0;margin:0;padding:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700;color:#354653}.required::after{content:"●";display:inline-block;color:#e53935;font-size:8px;font-weight:900;vertical-align:middle;margin-left:3px;transform:translateY(-2px)}input,select{width:100%;height:44px;border:1px solid #d5dde2;border-radius:9px;padding:0 12px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #27627a18}.hint{font-size:11px;color:var(--muted);font-weight:400}.suffix{position:relative}.suffix input{padding-right:42px}.suffix em{position:absolute;right:12px;top:11px;font-style:normal;color:var(--muted);font-size:13px}.converted{font-size:12px;color:var(--green);font-weight:750;margin-top:2px}.link-btn{display:inline-block;color:var(--blue);font-weight:750;text-decoration:none;font-size:12px;margin-top:4px}.link-btn:hover{text-decoration:underline}.bond-note{background:#f3f7f8;border-radius:9px;padding:11px 12px;font-size:12px;color:#40515d;line-height:1.65}.bond-note a{color:var(--blue);font-weight:750}.status-note{font-size:11px;color:var(--muted);margin-top:4px}.radio-row{display:flex;gap:8px;flex-wrap:wrap}.radio{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13px;cursor:pointer}.radio input{width:15px;height:15px;margin:0;accent-color:var(--blue)}
+.result{position:sticky;top:16px}.total-label{font-size:13px;color:#dce8ed}.total{font-size:34px;font-weight:850;letter-spacing:-1.5px;color:#fff;margin:4px 0}.total-card{background:linear-gradient(135deg,#183247,#286078);border-radius:13px;padding:20px;color:white}.total-card small{color:#d5e4e9}.total-card .sub{display:flex;justify-content:space-between;color:#e5eef1;font-size:12px;margin-top:10px;padding-top:10px;border-top:1px solid #ffffff30}.rows{margin-top:16px}.rowline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf0f2;font-size:13px}.rowline span:first-child{color:#52616c}.rowline strong{font-variant-numeric:tabular-nums}.rowline.totalrow{font-size:15px;font-weight:800;border-bottom:0;padding-top:15px}.muted{font-size:11px;color:var(--muted);line-height:1.6}.actions{display:flex;gap:8px;margin-top:14px}.btn{border:0;border-radius:9px;padding:12px 14px;font-weight:750;font-size:13px;cursor:pointer}.primary{background:var(--blue);color:#fff;flex:1}.secondary{background:#edf2f4;color:#334653}.broker-table-wrap{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.broker-table-wrap h3{font-size:14px;margin:0 0 10px}.broker-table{width:100%;border-collapse:collapse;font-size:12px}.broker-table th,.broker-table td{padding:9px 8px;border:1px solid var(--line);text-align:left}.broker-table th{background:#f3f6f7;color:#40515d}.broker-table tr.active{background:#eaf3f3;font-weight:800;outline:2px solid #8eb6c0;outline-offset:-2px}.rate-summary{background:#f3f7f8;border-radius:9px;padding:10px 12px;font-size:12px;color:#334653}.rate-summary strong{color:#183247}.notice{background:#fff8e9;border:1px solid #f2dfb7;border-radius:10px;padding:12px;font-size:11px;color:#6c552b;margin-top:14px}.sources{margin-top:18px}.sources a{color:var(--blue);text-decoration:none}.sources a:hover{text-decoration:underline}.tag{display:inline-block;background:#eaf3f3;color:#27627a;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700;margin-bottom:10px}
+footer{max-width:1080px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:11px}
+@media(max-width:800px){main{grid-template-columns:1fr;margin-top:-12px}.result{position:static}.panel{padding:18px}header{padding:22px 18px 28px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.total{font-size:29px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">집살때 <span>얼마?</span><small>by 브라이트너</small></div><div class="hero"><h1>아파트 살 때,<br>집값 말고 얼마가 더 필요할까?</h1><p>취득세부터 중개보수, 인지세, 등기 관련 비용까지. 매수 전에 필요한 부대비용을 한 번에 계산해보세요.</p></div></div></header>
+<main>
+<section class="panel" aria-label="계산 조건">
+<h2>매수 조건 입력</h2>
+<div class="section"><div class="grid">
+<div class="field full"><label for="price" class="required">아파트 매매가격</label><div class="suffix"><input id="price" type="text" inputmode="numeric" autocomplete="off" value="1,000,000,000"><em>원</em></div><div class="converted" id="priceInEok" aria-live="polite">10.0억 원</div></div>
+<div class="field"><label for="area" class="required">전용면적</label><div class="suffix"><input id="area" type="number" min="0" step="0.1" value="84"><em>㎡</em></div></div>
+<div class="field"><label for="homes" class="required">취득 후 주택 수</label><select id="homes"><option value="1">1주택</option><option value="2">2주택</option><option value="3">3주택</option><option value="4">4주택 이상</option></select></div>
+<div class="field full"><label>취득 주택 소재지의 규제지역 여부</label><div class="radio-row"><label class="radio"><input type="radio" name="region" value="regulated" checked> 조정대상지역</label><label class="radio"><input type="radio" name="region" value="normal"> 비조정대상지역</label></div><span class="hint">규제지역 여부는 취득일 기준으로 확인하세요.</span></div>
+<div class="field"><label for="brokerMode">중개보수 요율 적용</label><select id="brokerMode"><option value="auto">거래금액별 상한요율 자동 적용</option><option value="custom">협의 요율 직접 입력</option></select></div>
+<div class="field" id="customRateWrap" style="display:none"><label for="customRate">협의 요율 (%) <span class="hint" id="rateLimitHint">상한요율 이내</span></label><input id="customRate" type="number" min="0" max="0.7" step="0.01" value="0.5"></div>
+<div class="field full"><div class="rate-summary" id="brokerRateSummary" aria-live="polite">적용 상한요율을 계산합니다.</div></div>
+<div class="field full"><label class="radio" style="width:max-content"><input type="checkbox" id="vat" checked> 중개보수 부가가치세 10% 포함</label></div>
+</div>
+<div class="broker-table-wrap">
+<h3>매매·교환 중개보수 요율표</h3>
+<table class="broker-table"><thead><tr><th>거래금액</th><th>상한요율</th><th>한도액</th></tr></thead><tbody>
+<tr data-band="under50"><td>5천만 원 미만</td><td>0.6%</td><td>25만 원</td></tr>
+<tr data-band="50to200"> <td>5천만 원 이상 ~ 2억 원 미만</td><td>0.5%</td><td>80만 원</td></tr>
+<tr data-band="200to900"><td>2억 원 이상 ~ 9억 원 미만</td><td>0.4%</td><td>-</td></tr>
+<tr data-band="900to1200"><td>9억 원 이상 ~ 12억 원 미만</td><td>0.5%</td><td>-</td></tr>
+<tr data-band="1200to1500"><td>12억 원 이상 ~ 15억 원 미만</td><td>0.6%</td><td>-</td></tr>
+<tr data-band="over1500"><td>15억 원 이상</td><td>0.7% 이내 협의</td><td>-</td></tr>
+</tbody></table>
+<p class="muted">중개보수는 거래금액에 상한요율을 적용해 계산하며, 5천만 원 미만은 25만 원, 5천만 원 이상~2억 원 미만은 80만 원을 초과할 수 없습니다. 15억 원 이상은 0.7% 이내에서 중개의뢰인과 개업공인중개사가 협의합니다. 실제 적용 기준은 해당 지역 조례와 거래 시점의 요율표를 확인하세요.</p>
+</div></div>
+<div class="section"><h2>국민주택채권 할인비용 계산</h2>
+<div class="bond-note">① <a href="https://www.realtyprice.kr/notice/town/nfSiteLink.htm" target="_blank" rel="noopener">부동산공시가격 알리미 ↗</a>에서 공동주택 공시가격을 확인해 입력하세요.<br>② 입력한 공시가격과 소재지에 따라 국민주택채권 매입금액이 자동 계산됩니다. 매입률은 「주택도시기금법 시행령」 별표의 주택 소유권이전등기 기준을 적용합니다.<br>③ <a href="https://svc.wooribank.com/svc/Dream?withyou=HBNHB0036" target="_blank" rel="noopener">우리은행 일별 할인율 조회 ↗</a>에서 등기 예정일의 할인율을 확인해 입력하면 예상 즉시매도 비용이 계산됩니다.<br>※ 신규 분양 등 공시가격이 없는 주택, 특수한 등기 유형은 별도 기준이 적용될 수 있으므로 공식 조회 결과를 확인하세요.</div>
+<div class="grid" style="margin-top:13px">
+<div class="field"><label for="officialPrice" class="required">공동주택 공시가격</label><div class="suffix"><input id="officialPrice" type="text" inputmode="numeric" autocomplete="off" value="0"><em>원</em></div><div class="converted" id="officialPriceInEok" aria-live="polite">0.0억 원</div></div>
+<div class="field"><label for="bondRegion" class="required">아파트 소재지</label><select id="bondRegion"><option value="metro">서울특별시·광역시</option><option value="other">그 밖의 지역</option></select><span class="hint">법령상 매입률 지역 구분</span></div>
+<div class="field"><label for="bondFace">국민주택채권 매입금액(자동 계산)</label><div class="suffix"><input id="bondFace" type="number" min="0" value="0" step="10000" readonly><em>원</em></div><span class="hint" id="bondRateApplied">공시가격과 소재지를 입력하면 자동 산출</span></div>
+<div class="field"><label for="bondRate" class="required">당일 할인율(고객부담률) %</label><input id="bondRate" type="number" min="0" max="100" step="0.0001" value="0"><span class="hint" id="bondRateDate">등기 예정일 기준으로 확인해 입력</span><a class="link-btn" href="https://svc.wooribank.com/svc/Dream?withyou=HBNHB0036" target="_blank" rel="noopener">우리은행 일별 할인율 조회 ↗</a></div>
+<div class="field full"><div class="rate-summary" id="bondEstimate">채권 매입금액과 할인율을 입력하면 예상 할인비용이 표시됩니다.</div></div>
+<div class="field full"><label for="bond" class="hint">국민주택채권 할인비용(자동 계산, 필요 시 직접 수정 가능)</label><div class="suffix"><input id="bond" type="number" min="0" value="0" step="10000"><em>원</em></div></div>
+</div></div>
+<div class="section"><h2>기타 추가 비용 입력 <span class="hint">(모르면 0원으로 두세요)</span></h2><div class="grid">
+<div class="field"><label for="legal">법무사 수수료</label><div class="suffix"><input id="legal" type="number" min="0" value="300000" step="10000"><em>원</em></div></div>
+<div class="field"><label for="registration">등기신청 수수료</label><div class="suffix"><input id="registration" type="number" min="0" value="10000" step="1000"><em>원</em></div><span class="hint">전자신청 기준 예시. 신청 방식별 차이</span></div>
+<div class="field"><label for="other">기타 비용</label><div class="suffix"><input id="other" type="number" min="0" value="0" step="10000"><em>원</em></div></div>
+</div></div>
+<div class="muted">생애최초 감면, 일시적 2주택, 상속·증여, 법인, 분양권, 주택 수 산정 예외 등은 별도 요건 확인이 필요합니다. 첫 버전은 일반 유상매매 기준의 참고 계산기입니다.</div>
+</section>
+<aside class="panel result" aria-live="polite">
+<div class="tag">실시간 예상 결과</div>
+<div class="total-card"><div class="total-label">예상 취득 부대비용</div><div class="total" id="total">-</div><small>입력 조건에 따른 추정치</small><div class="sub"><span>매매가격 포함 총 필요자금</span><strong id="grand">-</strong></div></div>
+<div class="rows">
+<div class="rowline"><span>취득세</span><strong id="acq">-</strong></div>
+<div class="rowline"><span>지방교육세</span><strong id="edu">-</strong></div>
+<div class="rowline"><span>농어촌특별세</span><strong id="rural">-</strong></div>
+<div class="rowline"><span>중개보수</span><strong id="broker">-</strong></div>
+<div class="rowline"><span>중개보수 부가세</span><strong id="vatAmount">-</strong></div>
+<div class="rowline"><span>인지세</span><strong id="stamp">-</strong></div>
+<div class="rowline"><span>국민주택채권 할인 비용</span><strong id="bondOut">-</strong></div>
+<div class="rowline"><span>법무사 수수료</span><strong id="legalOut">-</strong></div>
+<div class="rowline"><span>등기신청 수수료</span><strong id="registrationOut">-</strong></div>
+<div class="rowline"><span>기타 비용</span><strong id="otherOut">-</strong></div>
+<div class="rowline totalrow"><span>부대비용 합계</span><strong id="sum">-</strong></div>
+</div>
+<div class="actions"><button class="btn primary" id="copy">결과 복사</button><button class="btn secondary" id="reset">초기화</button></div>
+<div class="notice" id="warning">계산 결과는 참고용입니다. 실제 세액은 취득일, 세대별 주택 수, 주택의 종류·소재지, 감면 및 중과 요건 등에 따라 달라질 수 있습니다.</div>
+<div class="sources muted"><strong>계산 기준 확인</strong><br>취득세: <a href="https://etax.seoul.go.kr/jsp/AcqutaxCalcAction.view?gnb_id=0610" target="_blank" rel="noopener">서울시 ETAX 세액계산표</a><br>중개보수: <a href="https://land.seoul.go.kr/land/broker/brokerageCommission.do" target="_blank" rel="noopener">서울시 부동산 중개보수 요율표</a><br>국민주택채권: <a href="https://nhuf.molit.go.kr/FP/FP07/FP0705/FP070503.jsp" target="_blank" rel="noopener">주택도시기금 매입대상금액 조회</a><br>인지세: <a href="https://www.easylaw.go.kr/" target="_blank" rel="noopener">찾기쉬운 생활법령정보</a></div>
+</aside>
+</main>
+<footer>© 2026 집살때 얼마? · 이 사이트는 법률·세무 자문이 아니며, 실제 신고·납부 전 관할 지자체 또는 세무 전문가에게 확인하세요.</footer>
+<script>
+const $=id=>document.getElementById(id);const won=n=>Math.round(Number(n)||0).toLocaleString('ko-KR')+'원';const numericValue=id=>Number(String($(id).value).replace(/,/g,''))||0;function formatCommaInput(id){const el=$(id);const digits=el.value.replace(/[^0-9]/g,'');el.value=digits?Number(digits).toLocaleString('en-US'):'';}
+function getTax(price,area,homes,regulated){
+ let taxRate=0,eduRate=0,ruralRate=0;const p=price;
+ const standardRate= p<=600000000?0.01:p<=900000000?((p/100000000*2/3)-3)/100:0.03;
+ if(homes===1||(homes===2&&!regulated)){taxRate=standardRate;eduRate=p<=600000000?0.001:p<=900000000?taxRate*0.1:0.003;if(area>85)ruralRate=0.002;}
+ else if(homes===2&&regulated){taxRate=0.08;eduRate=0.004;if(area>85)ruralRate=0.006;}
+ else if(homes===3&&!regulated){taxRate=0.08;eduRate=0.004;if(area>85)ruralRate=0.006;}
+ else if(homes===3&&regulated){taxRate=0.12;eduRate=0.004;if(area>85)ruralRate=0.01;}
+ else {taxRate=0.12;eduRate=0.004;if(area>85)ruralRate=0.01;}
+ return {tax:Math.round(p*taxRate),edu:Math.round(p*eduRate),rural:Math.round(p*ruralRate),taxRate,eduRate,ruralRate};
+}
+function brokerBand(price){if(price<50000000)return {key:'under50',label:'5천만 원 미만',rate:.006,cap:250000};if(price<200000000)return {key:'50to200',label:'5천만 원 이상 ~ 2억 원 미만',rate:.005,cap:800000};if(price<900000000)return {key:'200to900',label:'2억 원 이상 ~ 9억 원 미만',rate:.004,cap:null};if(price<1200000000)return {key:'900to1200',label:'9억 원 이상 ~ 12억 원 미만',rate:.005,cap:null};if(price<1500000000)return {key:'1200to1500',label:'12억 원 이상 ~ 15억 원 미만',rate:.006,cap:null};return {key:'over1500',label:'15억 원 이상',rate:.007,cap:null};}
+function brokerRate(price){const band=brokerBand(price);if($('brokerMode').value==='custom'){const entered=Math.max(0,Number($('customRate').value)||0)/100;return Math.min(entered,band.rate);}return band.rate;}
+function calculate(){const price=Math.max(0,numericValue('price'));$('priceInEok').textContent=(price/100000000).toFixed(1)+'억 원';const area=Math.max(0,Number($('area').value)||0),homes=Number($('homes').value),regulated=document.querySelector('input[name="region"]:checked').value==='regulated';const t=getTax(price,area,homes,regulated);
+ const band=brokerBand(price);const rate=brokerRate(price);const rawBroker=Math.round(price*rate);const broker=band.cap===null?rawBroker:Math.min(rawBroker,band.cap);const vat=$('vat').checked?Math.round(broker*.1):0;
+ document.querySelectorAll('.broker-table tbody tr').forEach(row=>row.classList.toggle('active',row.dataset.band===band.key));
+ $('customRate').max=(band.rate*100).toFixed(2);$('rateLimitHint').textContent=`상한 ${(band.rate*100).toFixed(2)}% 이내`;
+ $('brokerRateSummary').innerHTML=`해당 구간: <strong>${band.label}</strong> · 상한요율 <strong>${(band.rate*100).toFixed(2)}%</strong>${band.cap!==null?` · 한도액 <strong>${won(band.cap)}</strong>`:''}<br>적용 요율 ${(rate*100).toFixed(2)}% · 예상 중개보수 <strong>${won(broker)}</strong>${band.key==='over1500'?' · 0.7% 이내 협의':''}`;const stamp=price<=100000000?0:price<=1000000000?150000:350000;
+ const bond=Math.max(0,Number($('bond').value)||0),legal=Math.max(0,Number($('legal').value)||0),registration=Math.max(0,Number($('registration').value)||0),other=Math.max(0,Number($('other').value)||0);
+ const officialPrice=Math.max(0,numericValue('officialPrice')),bondRegion=$('bondRegion').value;$('officialPriceInEok').textContent=(officialPrice/100000000).toFixed(2)+'억 원';
+ let bondRateApplied=0,bondBand='';
+ if(officialPrice>=20000000&&officialPrice<50000000){bondRateApplied=.013;bondBand='2천만~5천만 원 미만';}
+ else if(officialPrice>=50000000&&officialPrice<100000000){bondRateApplied=bondRegion==='metro'?.019:.014;bondBand='5천만~1억 원 미만';}
+ else if(officialPrice>=100000000&&officialPrice<160000000){bondRateApplied=bondRegion==='metro'?.021:.016;bondBand='1억~1억 6천만 원 미만';}
+ else if(officialPrice>=160000000&&officialPrice<260000000){bondRateApplied=bondRegion==='metro'?.023:.018;bondBand='1억 6천만~2억 6천만 원 미만';}
+ else if(officialPrice>=260000000&&officialPrice<600000000){bondRateApplied=bondRegion==='metro'?.026:.021;bondBand='2억 6천만~6억 원 미만';}
+ else if(officialPrice>=600000000){bondRateApplied=bondRegion==='metro'?.031:.026;bondBand='6억 원 이상';}
+ let bondFace=0;
+ if(officialPrice>=20000000&&bondRateApplied>0){const raw=officialPrice*bondRateApplied;const base=Math.floor(raw/10000)*10000;const remainder=raw-base;bondFace=base+(remainder>=5000?10000:0);bondFace=Math.max(10000,bondFace);}
+ $('bondFace').value=bondFace;
+ $('bondRateApplied').textContent=officialPrice<20000000?'시가표준액 2천만 원 미만은 매입대상 기준을 확인하세요.':`적용 구간 ${bondBand} · 매입률 ${(bondRateApplied*100).toFixed(2)}%`;
+ const bondRate=Math.max(0,Number($('bondRate').value)||0);const bondExpected=Math.round(bondFace*bondRate/100);$('bondEstimate').innerHTML=`예상 할인비용: <strong>${won(bondExpected)}</strong> <span class=\"hint\">(매입금액 ${won(bondFace)} × 할인율 ${bondRate.toFixed(4)}%)</span>`;if(document.activeElement.id!=='bond')$('bond').value=bondExpected;const bondFinal=Math.max(0,Number($('bond').value)||0);const sum=t.tax+t.edu+t.rural+broker+vat+stamp+bondFinal+legal+registration+other;const grand=price+sum;
+ [['acq',t.tax],['edu',t.edu],['rural',t.rural],['broker',broker],['vatAmount',vat],['stamp',stamp],['bondOut',bondFinal],['legalOut',legal],['registrationOut',registration],['otherOut',other],['sum',sum]].forEach(([id,v])=>$(id).textContent=won(v));$('total').textContent=won(sum);$('grand').textContent=won(grand);
+ const warnings=[];if(homes>=2)warnings.push('다주택 취득 중과는 세대별 주택 수와 주택 수 산정 예외에 따라 달라질 수 있습니다.');if(homes===1&&regulated)warnings.push('1주택 일반세율은 규제지역 여부만으로 달라지지 않지만, 일시적 2주택 등 특례 요건은 별도 확인이 필요합니다.');if(area>85)warnings.push('전용면적 85㎡ 초과에 따른 농어촌특별세를 반영했습니다.');if(price>1000000000)warnings.push('10억 원 초과 계약의 인지세 35만 원을 반영했습니다.');$('warning').textContent=(warnings.length?warnings.join(' '):'')+' 계산 결과는 참고용입니다. 실제 세액은 취득일, 세대별 주택 수, 주택의 종류·소재지, 감면 및 중과 요건 등에 따라 달라질 수 있습니다.';
+ window.resultText=`집살때 얼마? 계산 결과\n매매가격: ${won(price)}\n전용면적: ${area}㎡ / 취득 후 주택 수: ${homes}주택 / ${regulated?'조정대상지역':'비조정대상지역'}\n취득세: ${won(t.tax)}\n지방교육세: ${won(t.edu)}\n농어촌특별세: ${won(t.rural)}\n중개보수 적용구간: ${band.label} / 상한 ${(band.rate*100).toFixed(2)}% / 적용 ${(rate*100).toFixed(2)}%\n중개보수: ${won(broker)}\n중개보수 부가세: ${won(vat)}\n인지세: ${won(stamp)}\n국민주택채권 매입금액: ${won(bondFace)} (적용 매입률 ${(bondRateApplied*100).toFixed(2)}%)\n당일 할인율: ${bondRate.toFixed(4)}%\n국민주택채권 할인비용: ${won(bondFinal)}\n법무사 수수료: ${won(legal)}\n등기신청 수수료: ${won(registration)}\n기타: ${won(other)}\n부대비용 합계: ${won(sum)}\n매매가격 포함 총 필요자금: ${won(grand)}\n※ 참고용 추정치`;
+}
+['price','officialPrice'].forEach(id=>$(id).addEventListener('input',()=>{formatCommaInput(id);calculate()}));['area','homes','customRate','vat','bond','bondRate','bondRegion','legal','registration','other'].forEach(id=>$(id).addEventListener('input',calculate));$('brokerMode').addEventListener('change',()=>{$('customRateWrap').style.display=$('brokerMode').value==='custom'?'flex':'none';calculate()});document.querySelectorAll('input[name="region"]').forEach(x=>x.addEventListener('change',calculate));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.resultText);$('copy').textContent='복사 완료!';setTimeout(()=>$('copy').textContent='결과 복사',1600)}catch(e){alert(window.resultText)}});
+$('reset').addEventListener('click',()=>{ $('price').value='1,000,000,000';$('area').value=84;$('homes').value='1';document.querySelector('input[name="region"][value="regulated"]').checked=true;$('brokerMode').value='auto';$('customRate').value='0.5';$('customRateWrap').style.display='none';$('vat').checked=true;$('bond').value=0;$('officialPrice').value='0';$('bondFace').value=0;$('bondRate').value=0;$('bondRegion').value='metro';$('legal').value=300000;$('registration').value=10000;$('other').value=0;calculate()});calculate();
+</script>
+</body></html>
